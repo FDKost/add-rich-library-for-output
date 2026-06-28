@@ -1,32 +1,24 @@
-from rich.console import Console
-from rich.table import Table
-from rich.panel import Panel
+#!/usr/bin/env python3
+"""
+Entry point for the application.
+"""
 
-# Instantiate a global console object
-console = Console()
+import sys
+from backend import greet, show_items
 
-def main():
-    console.print("[bold green]Welcome to the Rich Demo![/bold green]")
+def main() -> None:
+    """
+    Main function that greets the user and displays a sample table of items.
+    """
+    # Get name from command line arguments or default to "World"
+    name = sys.argv[1] if len(sys.argv) > 1 else "World"
 
-    # Create a table
-    table = Table(title="Sample Data")
+    # Greet the user
+    greet(name)
 
-    table.add_column("ID", style="cyan", no_wrap=True)
-    table.add_column("Name", style="magenta")
-    table.add_column("Score", justify="right", style="yellow")
-
-    data = [
-        ("1", "Alice", "95"),
-        ("2", "Bob", "88"),
-        ("3", "Charlie", "92"),
-    ]
-
-    for row in data:
-        table.add_row(*row)
-
-    console.print(table)
-
-    console.print(Panel("This is a panel with some information.", title="Info Panel", subtitle="Rich Library"))
+    # Sample data to display in a table
+    items = ["apple", "banana", "cherry"]
+    show_items(items)
 
 if __name__ == "__main__":
     main()
