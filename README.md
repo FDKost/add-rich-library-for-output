@@ -1,4 +1,33 @@
-# Add Rich Library for Output
+# Rich Demo Application
 
-## Requirements
-- [high] Import Rich Library: Add an import statement for the Rich library (e.g., `from rich import print` or `import rich`) to enable formatted console output.
+This project demonstrates how to integrate the [Rich](https://github.com/Textualize/rich) library for enhanced console output and logging.
+
+## Features
+
+- Styled console messages using `rich.console.Console`.
+- Rich logging with `rich.logging.RichHandler`.
+- Simple utility functions that showcase Rich formatting.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+python -m src.main
+```
+
+You should see colorful output in your terminal.
+
+## Running Tests
+
+```bash
+pytest
+```
+
+## License
+
+MIT License
